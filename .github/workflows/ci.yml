@@ -1,0 +1,28 @@
+name: ciq-saas-deployment-test # Workflow name displayed in GitHub Actions - Change this to match your project name
+on:
+  push:
+    branches:
+      - main # Trigger workflow on push to main branch
+    paths-ignore:
+      - '**.md' # Ignore markdown file changes
+  pull_request:
+    types: [opened, synchronize, reopened] # Trigger on PR open, update, or reopen events
+
+jobs:
+    CODE-CI:     
+      uses: CXEPI/cpx-code-ci/.github/workflows/cxp-eks-service-deploy.yml@v3.1.3 # Reusable workflow for CXP EKS service deployment
+      with:
+        classification: app-kubernetes # Service classification type for deployment target - Change based on your deployment target
+        build_language: python # Programming language for build and test environment - Change if using a different language
+        profile-name: cxp-role # AWS IAM role profile name for authentication - Change based on your AWS configuration
+        custom_context: 'cpx/security/iam/data/aws-cxp-master-account-principals' # Custom context path for IAM principals configuration - Change based on your security requirements
+        skip_cdro_trigger: true # <-- REMOVE THIS LINE TO ENABLE CDRO APPROVALS --> # Skip CDRO approval process for deployments (default: false)        
+        # docker_platform: arm64 # Docker platform architecture for build (Supported: arm64, amd64; multi-arch support planned for future release)
+        # deploy_all_services: true # Deploy all services defined in service-config.yml regardless of changes detected (default: false)
+        # sonar_skip: true # Skip SonarQube code quality and security scan (default: false)
+        # skip_build: true # Skip Docker image build process (default: false)
+        # [Optional] All security scans will be enabled by default when pushing to the main branch
+        corona_on_pr: true # Enable Corona security scan on pull requests (default: false)
+        # skip_pr_scans: false # Skip all security scans on pull requests (default: false)
+        # publish_to_artifactory: false # Push artifacts to Artifactory repository (default: false) - Change based on your artifact storage requirements
+      secrets: inherit # Pass all repository secrets to the reusable workflow

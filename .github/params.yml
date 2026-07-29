@@ -1,0 +1,36 @@
+docker:
+- python_worker:
+    image_tag: "3.11"
+
+## All the mandatory parameters required for the CI/CD workflows.
+parameters:
+  #Generic parameters [Mandatory]
+  track_name: pilot-cx-testing #ECR repository track name for Docker image storage - Change to your project's track name
+  lead_developer: mohitsi3@cisco.com # Primary developer contact email for notifications and ownership - Change to your email address
+  update_helm_values_tag: true # Auto-update image tags in Helm values.yaml after successful build - Change based on your deployment strategy
+  lint_tool: ruff # Python linting tool to use for code quality checks [Options: ruff/black] - Change based on your preferred linting tool
+  # webex_room_prod: # Webex room ID for production deployment notifications
+  # webex_room_stage: # Webex room ID for staging deployment notifications
+
+  # #SonarQube Parameters [Mandatory]
+  # sonar_sources: "service-p1" # Source code directories to scan (comma-separated, no spaces) - Change to your project's needs
+  # sonar_tests: "<comma_seperated_test_directory>" # Test directories to analyze (e.g., "tests,unit_tests")
+  # sonar_exclusions: "<comma_separated_file_patterns>" # Files/patterns to exclude from SonarQube scan (e.g., "**/*.test.py,**/migrations/**") - Change to your project's needs
+  # sonar_inclusions: "<comma_separated_file_patterns>" # Files/patterns to explicitly include in scan (overrides default patterns)
+  # exempted_sonar_services: "<comma_separated_service_list>" # Service names to exclude from SonarQube scanning (e.g., "service-p1,service-b")
+  # #All above comma separated values should not have spaces between them.  
+
+  #Corona Parameters [Mandatory]
+  corona_product_name: ciq-saas-testing-template # Product name for Corona security vulnerability scanning - Change to your product name
+  corona_cvr_product_name: Other # CVR (Common Vulnerability Reporting) product category in Corona system - Change based on your product category
+  corona_product_release: python # Product release version or identifier for Corona tracking - Change based on your release version
+  corona_security_contact: mohitsi3@cisco.com # Security contact email for vulnerability notifications and remediation - Change to your security contact
+  
+  # OpenApi Spec Parameters [Optional]
+  # push_to_swagger_ui: true # Push OpenAPI specification to Swagger UI for API documentation [Default: false]
+  # api_spec_path: "<path_to_openapi_spec>" # Path to OpenAPI/Swagger spec file (e.g., "service-p1/src/openapi.yaml")
+
+cdro:
+  dev_approval_group: "" # CDRO approval group/users for development environment deployments (email or group name)
+  nprd_approval_group: "" # CDRO approval group/users for staging environment deployments (email or group name)
+  prod_approval_group: "" # CDRO approval group/users for production environment deployments (email or group name) 

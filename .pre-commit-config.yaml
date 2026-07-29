@@ -1,0 +1,99 @@
+---
+# ============================================================================
+# Pre-commit Configuration Template
+# ============================================================================
+# This is a template configuration file for pre-commit hooks.
+# Feel free to customize this file based on your project requirements:
+#
+# - Uncomment any hooks that are relevant to your technology stack
+# - Comment out or remove hooks that don't apply to your project
+# - Add additional hooks from https://pre-commit.com/hooks.html
+# - Adjust hook arguments and exclusions to match your coding standards
+#
+# Note: Some hooks may require additional dependencies or configuration files.
+# Refer to each hook's documentation for setup instructions.
+# ============================================================================
+
+repos:
+  # Auto-update pre-commit hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-byte-order-marker
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-xml
+      - id: detect-aws-credentials
+        args: ['--allow-missing-credentials']
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: no-commit-to-branch
+        args: ['--branch', 'main', '--branch', 'master']
+      - id: trailing-whitespace
+
+  # YAML linting (comprehensive - replaces check-yaml)
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.35.1
+    hooks:
+      - id: yamllint
+        args: [--strict]
+        exclude: |
+          (?x)^(
+            .*/helm/templates/.*\.yaml|
+            .*/templates/.*\.yaml|
+            .*\.template\.yaml
+          )$
+
+  # Python - Ruff (replaces black, isort, flake8, pylint)
+  # - repo: https://github.com/astral-sh/ruff-pre-commit
+  #   rev: v0.8.5
+  #   hooks:
+  #     - id: ruff
+  #       args: [--fix]
+  #     - id: ruff-format
+
+  # Dockerfile linting
+  # - repo: https://github.com/hadolint/hadolint
+  #   rev: v2.12.0
+  #   hooks:
+  #     - id: hadolint-docker
+
+  # Helm chart linting
+  # - repo: https://github.com/gruntwork-io/pre-commit
+  #   rev: v0.1.29
+  #   hooks:
+  #     - id: helmlint
+
+  # Secrets detection (optional - requires installation)
+  # - repo: https://github.com/trufflesecurity/trufflehog
+  #   rev: v3.92.4
+  #   hooks:
+  #     - id: trufflehog
+  #       name: TruffleHog
+  #       description: Detect secrets in your repo
+  #       entry: trufflehog git file://. --since-commit HEAD --only-verified --fail
+  #       language: system
+  #       stages: [pre-push]
+  #       pass_filenames: false
+
+  # Markdown linting
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.43.0
+    hooks:
+      - id: markdownlint
+        args: [--fix]
+
+  # Go formatting (if applicable)
+  # - repo: https://github.com/dnephin/pre-commit-golang
+  #   rev: v0.5.1
+  #   hooks:
+  #     - id: go-fmt
+  #     - id: go-vet
+  #     - id: go-mod-tidy

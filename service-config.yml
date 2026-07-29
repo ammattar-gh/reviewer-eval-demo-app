@@ -1,0 +1,43 @@
+---
+services:
+  service-p1:
+    dockerfile: "service-p1/Dockerfile"
+    source_code_folders:
+      - "service-p1"
+      - "service-p1/src"
+    helm_chart: "service-p1/helm"
+    target_namespace: "cicd-demo"
+    # publish_target: saas|edge|both # Optional: If publish_target is not specified, artifacts are published to SaaS (ECR) only.
+
+# Example configuration for additional services:
+# service-b:
+#   dockerfile: "service-b/Dockerfile"
+#   source_code_folders:
+#     - "service-b"
+#     - "service-b/src/"
+#     - "service-b/tests/"
+#     - "service-b/requirements.txt"
+#     - "service-b/shared/"
+#     - "service-b/scripts/"
+#   helm_chart: "service-b/helm"
+#   build_language: python
+#   target_namespace: "cicd-demo"
+
+# Field Definitions:
+# - dockerfile: Path to the Dockerfile for building the service image
+# - source_code_folders: List of folders containing source code
+#   The first path should have the build file (e.g., setup.py, package.json)
+# - helm_chart: Path to the Helm chart directory for deployment
+# - build_language: Programming language (e.g., python, nodejs, java, go)
+#   Optional - define here if different from CI workflow default
+# - docker_platform: Target platforms for multi-arch builds
+#   Optional - e.g., "amd64/arm64" (default: amd64)
+# - target_namespace: Kubernetes namespace for deployment
+#   Examples: production, staging, dev
+
+# IMPORTANT NOTES:
+# 1. This file is MANDATORY in the repository root
+# 2. Structure must be preserved exactly as shown
+# 3. Multiple services can be defined under 'services:'
+# 4. First entry in source_code_folders should contain build file
+# 5. If build_language not specified, CI workflow default is used

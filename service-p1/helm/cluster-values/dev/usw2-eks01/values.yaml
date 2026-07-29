@@ -1,0 +1,25 @@
+---
+# Cluster-specific values for dev environment in usw2-eks01
+# These values override the default helm/values.yaml for this specific cluster
+
+replicaCount: 1
+
+image:
+  repository: 058264500729.dkr.ecr.us-west-2.amazonaws.com/cxp-docker/pilot-cx-testing/service-p1
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8090
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

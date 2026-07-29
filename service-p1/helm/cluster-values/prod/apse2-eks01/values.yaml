@@ -1,0 +1,21 @@
+---
+# Cluster-specific values for prod environment in apse2-eks01
+# These values override the default values in helm/values.yaml
+
+replicaCount: 1
+
+image:
+  repository: 058264500729.dkr.ecr.ap-southeast-2.amazonaws.com/cxp-docker/pilot-cx-testing/service-p1
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8090
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi

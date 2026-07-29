@@ -1,0 +1,25 @@
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "ciq-saas-python-template"
+version = "0.1.0"
+description = "A Python-based SaaS microservice template"
+authors = ["CIQ Team"]
+readme = "README.md"
+packages = [{include = "src", from = "service-p1"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = ">=0.115.0"
+uvicorn = {extras = ["standard"], version = ">=0.32.0"}
+pydantic = ">=2.10.0"
+python-dotenv = ">=1.0.0"
+
+[tool.poetry.group.dev.dependencies]
+black = ">=25.9.0"
+pre-commit = ">=4.3.0"
+pytest = ">=8.0.0"
+pylint = ">=3.0.0"
+

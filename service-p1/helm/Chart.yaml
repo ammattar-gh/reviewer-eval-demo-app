@@ -1,0 +1,7 @@
+---
+apiVersion: v2
+name: service-p1
+description: A Helm chart for service-p1
+type: application
+version: 1.0.2
+appVersion: "1.0"

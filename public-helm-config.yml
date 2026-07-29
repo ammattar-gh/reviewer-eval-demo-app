@@ -1,0 +1,10 @@
+---
+public_helm: {}
+# Example configuration:
+# public_helm:
+#   <public-helm-chart-name>:
+#     chart: "<public-helm-chart-name>"
+#     version: <chart-version>
+#     source: "<source url>"
+#     override_values: "<values path to override>"
+#     namespace: <namespace>
