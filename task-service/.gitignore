@@ -1,0 +1,7 @@
+# Task Service specific (beyond repo-root .gitignore)
+*.db
+*.sqlite3
+tasks.db
+credentials.json
+*.pem
+*.key
