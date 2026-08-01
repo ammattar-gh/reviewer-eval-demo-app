@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException, status
 
-from ..models import Task
+from ..models import Task, TaskStatus
 from ..schemas import TaskCreate, TaskResponse, TaskUpdate
 from ..services import task_service
 from .deps import CurrentUser, DbSession
@@ -21,9 +21,19 @@ def _get_owned_task_or_404(db, owner_id: int, task_id: int) -> Task:
 
 
 @router.get("", response_model=list[TaskResponse])
-def list_tasks(db: DbSession, user: CurrentUser) -> list[Task]:
-    """List the current user's tasks."""
-    return task_service.list_tasks(db, owner_id=user.id)
+def list_tasks(
+    db: DbSession,
+    user: CurrentUser,
+    status: TaskStatus | None = None,
+) -> list[Task]:
+    """List the current user's tasks, optionally filtered by status."""
+    return task_service.list_tasks(db, owner_id=user.id, status=status)
+
+
+@router.get("/summary")
+def task_summary(db: DbSession, user: CurrentUser) -> dict[str, int]:
+    """Return a count of the current user's tasks grouped by status."""
+    return task_service.count_by_status(db, owner_id=user.id)
 
 
 @router.post("", response_model=TaskResponse, status_code=status.HTTP_201_CREATED)
