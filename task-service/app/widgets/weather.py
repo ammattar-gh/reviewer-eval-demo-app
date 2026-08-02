@@ -34,14 +34,10 @@ def format_forecast(days: list) -> str:
 
 
 def render_widget(city: str, temp_c: float, condition: str) -> str:
-    """Render a small ASCII weather widget with borders sized to the content."""
-    icons = {"sunny": "☀", "cloudy": "☁", "rain": "🌧", "snow": "❄"}
-    icon = icons.get(condition, "?")
-    title = f" {city} "
-    body = f" {icon}  {temp_c:.0f}°C "
-    width = max(len(title), len(body))
-    top = "┌" + "─" * width + "┐"
-    title_row = "│" + title.center(width) + "│"
-    body_row = "│" + body.ljust(width) + "│"
-    bottom = "└" + "─" * width + "┘"
-    return "\n".join([top, title_row, body_row, bottom])
+    """Render a one-line weather summary for a city.
+
+    Deliberately plain text (no ASCII box or wide emoji) so the output width is
+    unambiguous regardless of terminal — nothing to misalign.
+    """
+    labels = {"sunny": "Sunny", "cloudy": "Cloudy", "rain": "Rain", "snow": "Snow"}
+    return f"{city}: {temp_c:.0f}°C, {labels.get(condition, condition)}"
