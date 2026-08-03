@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from .api import auth, tasks
+from .api import auth, importer, tasks
 from .config import get_settings
 from .database import init_db
 
@@ -23,6 +23,7 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(tasks.router)
+    app.include_router(importer.router)
 
     @app.get("/health", tags=["meta"])
     def health() -> dict[str, str]:
